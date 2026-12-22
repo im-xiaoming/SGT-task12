@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Max decoded file size accepted by the API, in MB -->
+    <record id="param_max_size_mb" model="ir.config_parameter">
+        <field name="key">crm_deal_attachment_api.max_size_mb</field>
+        <field name="value">5</field>
+    </record>
+    <!-- Longest side (px) after resize; 0 disables resizing -->
+    <record id="param_max_dimension" model="ir.config_parameter">
+        <field name="key">crm_deal_attachment_api.max_dimension</field>
+        <field name="value">1920</field>
+    </record>
+    <!-- JPEG / WEBP re-encode quality (1-95) -->
+    <record id="param_quality" model="ir.config_parameter">
+        <field name="key">crm_deal_attachment_api.quality</field>
+        <field name="value">85</field>
+    </record>
+    <!-- Reject images above this many pixels (decompression-bomb guard) -->
+    <record id="param_max_pixels" model="ir.config_parameter">
+        <field name="key">crm_deal_attachment_api.max_pixels</field>
+        <field name="value">40000000</field>
+    </record>
+</odoo>

@@ -1,0 +1,26 @@
+# Local demo environment: Odoo 19 + PostgreSQL 16 with the addon mounted.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      POSTGRES_DB: postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+  odoo:
+    image: odoo:19
+    depends_on: [db]
+    ports:
+      - "8069:8069"
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+    command: ["--db-filter=^crm_demo$"]
+    volumes:
+      - ./crm_deal_attachment_api:/mnt/extra-addons/crm_deal_attachment_api:ro
+      - odoo-data:/var/lib/odoo
+volumes:
+  db-data:
+  odoo-data:
